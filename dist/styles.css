@@ -1,0 +1,235 @@
+/* Career Chatbot Widget v1.0.0 — styles.css */
+
+/* ── Container ─────────────────────────────────────────── */
+#career-chatbot-widget,
+.ccw-widget {
+  --ccw-primary:    #06c755;   /* LINE green */
+  --ccw-primary-dk: #05a748;
+  --ccw-bg:         #f0f4f8;
+  --ccw-bot-bg:     #ffffff;
+  --ccw-user-bg:    #dcf7e3;
+  --ccw-text:       #1a1a2e;
+  --ccw-muted:      #6b7a99;
+  --ccw-radius:     16px;
+  --ccw-shadow:     0 4px 24px rgba(0, 0, 0, .12);
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  height: 600px;
+  margin: 0 auto;
+  border-radius: var(--ccw-radius);
+  box-shadow: var(--ccw-shadow);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP",
+               "Yu Gothic", sans-serif;
+  font-size: 14px;
+  background: var(--ccw-bg);
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.ccw-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--ccw-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .02em;
+  flex-shrink: 0;
+}
+
+.ccw-header::before {
+  content: "💬";
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+/* ── Messages area ───────────────────────────────────────── */
+.ccw-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.ccw-messages::-webkit-scrollbar { width: 4px; }
+.ccw-messages::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.18);
+  border-radius: 2px;
+}
+
+/* ── Message rows ────────────────────────────────────────── */
+.ccw-message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: ccw-fadeup .25s ease both;
+}
+
+@keyframes ccw-fadeup {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.ccw-message.ccw-bot  { justify-content: flex-start; }
+.ccw-message.ccw-user { justify-content: flex-end; }
+
+/* Avatar (bot only) */
+.ccw-message.ccw-bot::before {
+  content: "🤖";
+  font-size: 22px;
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+
+/* ── Bubbles ─────────────────────────────────────────────── */
+.ccw-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  line-height: 1.55;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.ccw-message.ccw-bot  .ccw-bubble {
+  background: var(--ccw-bot-bg);
+  color: var(--ccw-text);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+
+.ccw-message.ccw-user .ccw-bubble {
+  background: var(--ccw-user-bg);
+  color: var(--ccw-text);
+  border-bottom-right-radius: 4px;
+}
+
+/* ── Typing indicator ────────────────────────────────────── */
+.ccw-typing {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: ccw-fadeup .2s ease both;
+}
+
+.ccw-typing::before {
+  content: "🤖";
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.ccw-typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ccw-bot-bg);
+  padding: 10px 14px;
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+
+.ccw-typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ccw-muted);
+  animation: ccw-blink 1.2s infinite;
+}
+.ccw-typing-dots span:nth-child(2) { animation-delay: .2s; }
+.ccw-typing-dots span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes ccw-blink {
+  0%, 80%, 100% { opacity: .25; transform: scale(.85); }
+  40%           { opacity: 1;   transform: scale(1); }
+}
+
+/* ── Input / choice area ─────────────────────────────────── */
+.ccw-input-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px 16px;
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,.07);
+  flex-shrink: 0;
+}
+
+/* ── Choice buttons ──────────────────────────────────────── */
+.ccw-choice-btn {
+  flex: 1 1 calc(50% - 8px);
+  min-width: 120px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ccw-primary-dk);
+  border: 2px solid var(--ccw-primary);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s, transform .1s;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ccw-choice-btn:hover,
+.ccw-choice-btn:focus-visible {
+  background: var(--ccw-primary);
+  color: #fff;
+  outline: none;
+}
+
+.ccw-choice-btn:active { transform: scale(.96); }
+
+/* ── LINE CTA button ─────────────────────────────────────── */
+.ccw-line-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--ccw-primary);
+  color: #fff;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: .02em;
+  transition: background .15s, transform .1s;
+  box-shadow: 0 3px 10px rgba(6,199,85,.35);
+}
+
+.ccw-line-btn:hover  { background: var(--ccw-primary-dk); }
+.ccw-line-btn:active { transform: scale(.97); }
+
+.ccw-line-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  color: var(--ccw-primary);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* ── Responsive (narrow embed) ───────────────────────────── */
+@media (max-width: 400px) {
+  #career-chatbot-widget,
+  .ccw-widget {
+    height: 520px;
+    border-radius: 12px;
+  }
+  .ccw-choice-btn { flex: 1 1 100%; }
+}
