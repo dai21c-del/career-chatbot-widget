@@ -1,0 +1,80 @@
+{
+  "slug": "healthcare-it",
+  "title": "医療→IT 診断",
+  "intro": "いくつかの質問に答えるだけで、あなたに合う進め方の方向性がわかります。",
+  "ctaText": "無料ロードマップをLINEで受け取る",
+  "ui": {
+    "typingDelayMs": 550,
+    "enableBack": true,
+    "progress": true
+  },
+  "questions": [
+    {
+      "id": "job",
+      "text": "現在の職種は？",
+      "options": [
+        { "label": "看護師", "value": "nurse" },
+        { "label": "検査/放射線/薬剤", "value": "medical" },
+        { "label": "その他医療職", "value": "other" }
+      ]
+    },
+    {
+      "id": "remote",
+      "text": "在宅勤務の希望は？",
+      "options": [
+        { "label": "強く希望", "value": "high" },
+        { "label": "できれば", "value": "mid" },
+        { "label": "特にない", "value": "low" }
+      ]
+    },
+    {
+      "id": "it",
+      "text": "IT経験は？",
+      "options": [
+        { "label": "なし", "value": "none" },
+        { "label": "少しある", "value": "some" },
+        { "label": "業務で使用", "value": "pro" }
+      ]
+    },
+    {
+      "id": "income",
+      "text": "希望年収帯は？",
+      "options": [
+        { "label": "〜450万円", "value": "low" },
+        { "label": "450〜600万円", "value": "mid" },
+        { "label": "600〜800万円", "value": "high" },
+        { "label": "800万円以上", "value": "top" }
+      ]
+    }
+  ],
+  "rules": [
+    { "when": [{ "id": "it", "op": "eq", "value": "pro" }], "then": "C" },
+    { "when": [{ "id": "remote", "op": "eq", "value": "high" }, { "id": "it", "op": "in", "value": ["none","some"] }], "then": "A" },
+    { "when": [{ "id": "income", "op": "in", "value": ["high","top"] }, { "id": "it", "op": "eq", "value": "none" }], "then": "B" }
+  ],
+  "defaultType": "D",
+  "results": {
+    "A": {
+      "title": "在宅重視型",
+      "body": "未経験でも在宅に近い働き方を狙える職種から逆算するのが近道です。最初は「学習→ポートフォリオ→応募」の順で進めると現実的です。"
+    },
+    "B": {
+      "title": "市場価値UP型",
+      "body": "年収アップ志向なら、学習領域を絞って転職で伸ばす戦略が合います。転職時に評価されやすい実務寄りスキルを選ぶのがポイントです。"
+    },
+    "C": {
+      "title": "即転職型",
+      "body": "すでにIT経験があるのは強みです。専門エージェントを活用し、条件交渉や職場選びの精度を上げると成功確率が上がります。"
+    },
+    "D": {
+      "title": "慎重検討型",
+      "body": "まずは情報整理と選択肢の比較から始めると安全です。焦らず「優先順位（在宅/年収/安定）」を決めてから動くのがおすすめです。"
+    }
+  },
+  "reasons": {
+    "A": "在宅希望が強い場合、職種選びと学習順序の最適化が成果に直結します。",
+    "B": "年収帯が高いほど、評価されやすいスキル領域の選定が重要になります。",
+    "C": "経験ありの場合、転職活動の質（提案・比較・交渉）がリターンを左右します。",
+    "D": "希望条件が未整理な場合、比較軸を先に固めるとミスマッチを減らせます。"
+  }
+}
