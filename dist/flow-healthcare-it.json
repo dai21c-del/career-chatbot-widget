@@ -1,0 +1,107 @@
+{
+  "flow": "healthcare-it",
+  "title": "Healthcare x IT Career Fit",
+  "description": "Answer a few questions to find your best next career move.",
+  "lineUrl": "https://line.me/R/ti/p/@sample-link",
+  "resultOrder": ["A", "B", "C"],
+  "results": {
+    "A": {
+      "title": "Digital Healthcare Planner",
+      "description": "You balance people impact and process improvement. Roles in healthcare DX planning or customer success are a strong fit."
+    },
+    "B": {
+      "title": "Operations Support Specialist",
+      "description": "You prefer practical execution and stable workflows. Support desk, operations, or implementation assistant roles are promising."
+    },
+    "C": {
+      "title": "Tech Builder for Care",
+      "description": "You are motivated by building systems. Engineering, data operations, or product support in healthcare IT should match you."
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What type of work feels most meaningful?",
+      "options": [
+        {
+          "id": "q1a",
+          "label": "Directly helping end users and teams",
+          "weights": { "A": 2, "B": 1 }
+        },
+        {
+          "id": "q1b",
+          "label": "Keeping daily operations steady",
+          "weights": { "B": 2, "A": 1 }
+        },
+        {
+          "id": "q1c",
+          "label": "Building better tools and systems",
+          "weights": { "C": 2, "A": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How do you usually solve a new problem?",
+      "options": [
+        {
+          "id": "q2a",
+          "label": "Interview people and map requirements",
+          "weights": { "A": 2 }
+        },
+        {
+          "id": "q2b",
+          "label": "Break it into repeatable tasks",
+          "weights": { "B": 2, "A": 1 }
+        },
+        {
+          "id": "q2c",
+          "label": "Prototype quickly and iterate",
+          "weights": { "C": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Which environment sounds best for your next role?",
+      "options": [
+        {
+          "id": "q3a",
+          "label": "Cross-functional team with many stakeholders",
+          "weights": { "A": 2, "B": 1 }
+        },
+        {
+          "id": "q3b",
+          "label": "Structured team with clear SOPs",
+          "weights": { "B": 2 }
+        },
+        {
+          "id": "q3c",
+          "label": "Product team shipping technical features",
+          "weights": { "C": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "What skill do you want to grow first?",
+      "options": [
+        {
+          "id": "q4a",
+          "label": "Service design and communication",
+          "weights": { "A": 2 }
+        },
+        {
+          "id": "q4b",
+          "label": "Process optimization and QA",
+          "weights": { "B": 2 }
+        },
+        {
+          "id": "q4c",
+          "label": "Automation and technical implementation",
+          "weights": { "C": 2 }
+        }
+      ]
+    }
+  ]
+}
