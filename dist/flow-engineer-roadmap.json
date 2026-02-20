@@ -1,0 +1,105 @@
+{
+  "flow": "engineer-roadmap",
+  "title": "Engineer Career Roadmap",
+  "description": "Find your next growth direction in under 2 minutes.",
+  "lineUrl": "https://line.me/R/ti/p/@sample-link",
+  "resultOrder": ["A", "B", "C", "D"],
+  "results": {
+    "A": {
+      "title": "Backend Core Track",
+      "description": "Focus on API design, reliability, and data modeling. You should build depth in backend architecture and performance."
+    },
+    "B": {
+      "title": "Frontend Product Track",
+      "description": "You are product and UX oriented. Strengthen UI architecture, accessibility, and experimentation with business context."
+    },
+    "C": {
+      "title": "Data and Automation Track",
+      "description": "Your leverage comes from data pipelines, analytics, and automation. Build practical impact through measurable improvements."
+    },
+    "D": {
+      "title": "Platform and DevOps Track",
+      "description": "You naturally think in systems. Cloud operations, CI/CD, and developer productivity initiatives are a strong fit."
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Which challenge sounds most exciting right now?",
+      "options": [
+        {
+          "id": "q1a",
+          "label": "Design scalable APIs and services",
+          "weights": { "A": 2, "D": 1 }
+        },
+        {
+          "id": "q1b",
+          "label": "Create intuitive product experiences",
+          "weights": { "B": 2 }
+        },
+        {
+          "id": "q1c",
+          "label": "Turn data into automated decisions",
+          "weights": { "C": 2, "A": 1 }
+        },
+        {
+          "id": "q1d",
+          "label": "Improve delivery speed and stability",
+          "weights": { "D": 2, "A": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "What outcome do you want to own?",
+      "options": [
+        {
+          "id": "q2a",
+          "label": "Core business logic quality",
+          "weights": { "A": 2 }
+        },
+        {
+          "id": "q2b",
+          "label": "Activation and retention UX",
+          "weights": { "B": 2 }
+        },
+        {
+          "id": "q2c",
+          "label": "KPI visibility and forecasting",
+          "weights": { "C": 2 }
+        },
+        {
+          "id": "q2d",
+          "label": "Infrastructure efficiency and uptime",
+          "weights": { "D": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Which skill investment gives you the most momentum?",
+      "options": [
+        {
+          "id": "q3a",
+          "label": "Domain modeling and testing strategy",
+          "weights": { "A": 2 }
+        },
+        {
+          "id": "q3b",
+          "label": "Design system and frontend architecture",
+          "weights": { "B": 2 }
+        },
+        {
+          "id": "q3c",
+          "label": "SQL, ETL, and workflow orchestration",
+          "weights": { "C": 2 }
+        },
+        {
+          "id": "q3d",
+          "label": "Container, IaC, and observability",
+          "weights": { "D": 2 }
+        }
+      ]
+    }
+  ]
+}
