@@ -1,0 +1,66 @@
+{
+  "id": "healthcare-it",
+  "title": "医療IT転職タイプ診断",
+  "line_id": "@your-line-id",
+  "utm_source": "chatbot",
+  "utm_medium": "widget",
+  "utm_campaign": "healthcare-it",
+  "steps": [
+    {
+      "id": "q1",
+      "message": "はじめまして！医療IT転職について一緒に考えましょう😊\nまず、現在の職種を教えてください。",
+      "type": "choice",
+      "choices": [
+        { "label": "医療従事者（看護師・薬剤師など）", "value": "medical", "next": "q2", "score": { "A": 2, "B": 1 } },
+        { "label": "医療事務・病院スタッフ",           "value": "office",   "next": "q2", "score": { "A": 1, "B": 2 } },
+        { "label": "ITエンジニア・SE",                 "value": "engineer", "next": "q2", "score": { "C": 3 } },
+        { "label": "その他の職種",                     "value": "other",    "next": "q2", "score": { "B": 1 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "message": "医療ITシステムに関わった経験はありますか？",
+      "type": "choice",
+      "choices": [
+        { "label": "電子カルテなどの操作経験がある", "value": "experienced", "next": "q3", "score": { "A": 2, "B": 1 } },
+        { "label": "少し触れたことがある",           "value": "little",     "next": "q3", "score": { "A": 1, "B": 1 } },
+        { "label": "ほとんどない",                   "value": "none",       "next": "q3", "score": { "C": 1 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "message": "転職を考える一番の理由は何ですか？",
+      "type": "choice",
+      "choices": [
+        { "label": "医療現場でITを使って改善したい",     "value": "improve",    "next": "q4", "score": { "A": 2 } },
+        { "label": "IT知識を活かして医療に貢献したい",   "value": "contribute", "next": "q4", "score": { "C": 2 } },
+        { "label": "収入・待遇を改善したい",             "value": "salary",     "next": "q4", "score": { "B": 2 } },
+        { "label": "スキルアップ・キャリアチェンジしたい","value": "skillup",   "next": "q4", "score": { "A": 1, "C": 1 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "message": "希望する働き方に最も近いのはどれですか？",
+      "type": "choice",
+      "choices": [
+        { "label": "病院・クリニックに常駐して働きたい",       "value": "hospital", "score": { "A": 2 } },
+        { "label": "IT企業で医療システムを開発したい",         "value": "vendor",   "score": { "C": 2 } },
+        { "label": "リモート・フレックスで柔軟に働きたい",     "value": "flexible", "score": { "B": 2 } }
+      ]
+    }
+  ],
+  "results": {
+    "A": {
+      "message": "あなたは【医療現場活用型】です！\n医療知識を活かして現場のIT化を推進できる即戦力タイプ。院内SEやITコーディネーターが向いています。",
+      "line_id": "@your-line-id"
+    },
+    "B": {
+      "message": "あなたは【医療コンサル型】です！\n医療とITの橋渡し役として活躍できるタイプ。医療ITコンサルタントやカスタマーサクセスが向いています。",
+      "line_id": "@your-line-id"
+    },
+    "C": {
+      "message": "あなたは【医療ITエンジニア型】です！\nIT技術で医療システムを開発・保守するタイプ。医療系SIerや電子カルテベンダーが向いています。",
+      "line_id": "@your-line-id"
+    }
+  }
+}

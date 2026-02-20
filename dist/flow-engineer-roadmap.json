@@ -1,0 +1,68 @@
+{
+  "id": "engineer-roadmap",
+  "title": "エンジニアキャリア診断",
+  "line_id": "@your-line-id",
+  "utm_source": "chatbot",
+  "utm_medium": "widget",
+  "utm_campaign": "engineer-roadmap",
+  "steps": [
+    {
+      "id": "q1",
+      "message": "こんにちは！あなたに合うエンジニアキャリアを一緒に探しましょう🚀\n現在のプログラミングスキルレベルを教えてください。",
+      "type": "choice",
+      "choices": [
+        { "label": "未経験・勉強中",                     "value": "beginner",      "next": "q2", "score": { "A": 2, "B": 1 } },
+        { "label": "基礎はある（簡単なアプリが作れる）", "value": "junior",        "next": "q2", "score": { "A": 1, "B": 2, "C": 1 } },
+        { "label": "実務経験あり（1〜3年）",             "value": "mid",           "next": "q2", "score": { "B": 1, "C": 2 } },
+        { "label": "シニアエンジニア（3年以上）",        "value": "senior",        "next": "q2", "score": { "C": 3 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "message": "興味のある技術分野はどれですか？",
+      "type": "choice",
+      "choices": [
+        { "label": "WebサイトのUI・デザイン・フロント",   "value": "frontend",   "next": "q3", "score": { "A": 3 } },
+        { "label": "サーバーサイド・データベース設計",     "value": "backend",    "next": "q3", "score": { "B": 3 } },
+        { "label": "インフラ・クラウド（AWS / GCP）",     "value": "infra",      "next": "q3", "score": { "B": 2, "C": 1 } },
+        { "label": "データ分析・機械学習・AI",            "value": "data",       "next": "q3", "score": { "C": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "message": "1日に学習・開発に使える時間はどのくらいですか？",
+      "type": "choice",
+      "choices": [
+        { "label": "1時間未満",    "value": "lt1h",  "next": "q4", "score": { "A": 2 } },
+        { "label": "1〜2時間",    "value": "1to2h", "next": "q4", "score": { "A": 1, "B": 1 } },
+        { "label": "2〜4時間",    "value": "2to4h", "next": "q4", "score": { "B": 2, "C": 1 } },
+        { "label": "4時間以上",   "value": "gt4h",  "next": "q4", "score": { "C": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "message": "3年後のキャリアイメージに近いのはどれですか？",
+      "type": "choice",
+      "choices": [
+        { "label": "フリーランスとして独立したい",          "value": "freelance",  "score": { "A": 2 } },
+        { "label": "大手IT企業・メガベンチャーに転職したい","value": "bigtech",    "score": { "B": 2 } },
+        { "label": "テックリード・マネージャーになりたい",  "value": "lead",       "score": { "C": 2 } },
+        { "label": "年収600万以上を安定して稼ぎたい",      "value": "salary",     "score": { "B": 1, "C": 1 } }
+      ]
+    }
+  ],
+  "results": {
+    "A": {
+      "message": "あなたは【フロントエンドエンジニア路線】です！\nUI/UXへの感度が高く、ユーザーに近い開発が向いています。React / Vue などを極めてフリーランスも狙えます。",
+      "line_id": "@your-line-id"
+    },
+    "B": {
+      "message": "あなたは【バックエンドエンジニア路線】です！\nサーバーサイドやインフラに強みを持ち、大規模サービスを支えるエンジニアが向いています。",
+      "line_id": "@your-line-id"
+    },
+    "C": {
+      "message": "あなたは【フルスタック／テックリード路線】です！\n幅広いスキルでチームを牽引するリード・アーキテクト職が向いています。高収入キャリアを目指せます。",
+      "line_id": "@your-line-id"
+    }
+  }
+}
